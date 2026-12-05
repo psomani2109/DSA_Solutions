@@ -2,12 +2,12 @@ class Solution {
   public:
     int maxWater(vector<int> &arr) {
         // code here
-        int i=0, j=arr.size()-1, area=0, max_area=0;
-        while(i<j)
+        int l=0, r=arr.size()-1, area, max_area=0;
+        while(l<r)
         {
-            area=(j-i)* min(arr[i], arr[j]);
-            max_area=max(max_area, area);
-            (arr[i]<=arr[j])? i++ : j-- ;
+            area=(r-l)*min(arr[l], arr[r]);
+            max_area=max(area, max_area);
+            (arr[l]<arr[r])? l++:r--;
         }
         return max_area;
     }
